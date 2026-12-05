@@ -1,12 +1,12 @@
 {
   "id": "devin",
   "name": "Devin",
-  "version": "3000.6.14",
+  "version": "3000.16.16",
   "profileId": "devin",
   "dist": {
     "kind": "binary",
-    "archive": "https://static.devin.ai/cli/3000.6.14/devin-3000.6.14-x86_64-unknown-linux.tar.gz",
-    "sha256": "28cf64c1df9f58ccd063fb7e6fd6e9391073c585b733449371485e1ef8a3e6db",
+    "archive": "https://static.devin.ai/cli/3000.16.16/devin-3000.16.16-x86_64-unknown-linux.tar.gz",
+    "sha256": "1cb9f1395caa1b430154fd8c9420d1f174d5b6a4fa211f472a4bfe957bc84c45",
     "cmd": "./bin/devin",
     "args": [
       "acp"

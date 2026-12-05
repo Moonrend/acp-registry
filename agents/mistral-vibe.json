@@ -1,12 +1,12 @@
 {
   "id": "mistral-vibe",
   "name": "Mistral Vibe",
-  "version": "2.24.1",
+  "version": "3.2.1",
   "profileId": "mistral-vibe",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/mistralai/mistral-vibe/releases/download/v2.24.1/vibe-acp-linux-x86_64-2.24.1.tar.gz",
-    "sha256": "8e87f581e7c292fbeab7377178e947ddc4e83753c409f1db0760631f11d7083c",
+    "archive": "https://github.com/mistralai/mistral-vibe/releases/download/v3.2.1/vibe-acp-linux-x86_64-3.2.1.tar.gz",
+    "sha256": "fceedafb68d3ada5825ff87641ec633237914c6374a2282a594d2b6af29823a1",
     "cmd": "./vibe-acp"
   },
   "storage": {
