@@ -1,12 +1,12 @@
 {
   "id": "harn",
   "name": "Harn",
-  "version": "0.10.133",
+  "version": "0.10.204",
   "profileId": "harn",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.133/harn-x86_64-unknown-linux-gnu.tar.gz",
-    "sha256": "59cac77a437387e9de2ff450eabfcc3f2f6e80b9cf35bc56f7f11911bf719bd9",
+    "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.204/harn-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "95e4a129e2b2582795b7c15d20742cd78226a9dda79a39308c9f947eb8da6173",
     "cmd": "./harn",
     "args": [
       "serve",

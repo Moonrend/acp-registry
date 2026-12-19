@@ -1,12 +1,12 @@
 {
   "id": "antigravity-acp",
   "name": "Google Antigravity",
-  "version": "1.1.1",
+  "version": "1.5.32",
   "profileId": "antigravity-acp",
   "dist": {
     "kind": "binary",
-    "archive": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-agy_acp_server_1.1.1-linux-x86_64.zip",
-    "sha256": "38f62d01b32deb0907b3d39a71ec301fd36369f6ffd1cf262d4af385177f79df",
+    "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/linux-x64/cli_linux_x64.tar.gz",
+    "sha256": "e27ebe5049e0dd31d5d7340ac02375e15cacc892e879050343ad2446ffb35a5b",
     "cmd": "./agy_acp_server.par",
     "args": [
       "--uid="

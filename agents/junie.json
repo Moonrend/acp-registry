@@ -1,12 +1,12 @@
 {
   "id": "junie",
   "name": "Junie",
-  "version": "3123.7.0",
+  "version": "4327.8.0",
   "profileId": "junie",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/JetBrains/junie-acp-release/releases/download/3123.7/junie-release-3123.7-linux-amd64.zip",
-    "sha256": "072bc7ec0c3cf2753859272a2271ebea5c71c17f21781e675559ed3c96022e4e",
+    "archive": "https://github.com/JetBrains/junie-acp-release/releases/download/4327.8/junie-release-4327.8-linux-amd64.zip",
+    "sha256": "24294025fb86118a888a5ca18cf218fd38184250787f612b9b4f7627f06a645f",
     "cmd": "./junie-app/bin/junie",
     "args": [
       "--acp=true"
