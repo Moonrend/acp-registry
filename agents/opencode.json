@@ -36,6 +36,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "opencode-auth", "credential": ".local/share/opencode/auth.json", "identity": "providers", "history": [".local/share/opencode/opencode.db", ".local/share/opencode/storage"] },
     "modes": [
       "self",
       "oauth",

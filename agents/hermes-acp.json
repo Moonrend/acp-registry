@@ -37,6 +37,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "hermes", "credential": "auth.json", "identity": "profile" },
     "modes": [
       "self",
       "api_key"

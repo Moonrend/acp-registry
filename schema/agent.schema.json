@@ -182,6 +182,18 @@
       "description": "Which setup flows this agent supports, so the UI can render them generically.",
       "additionalProperties": false,
       "properties": {
+        "account": {
+          "type": "object",
+          "description": "Paths are relative to a private account HOME. Login recipes are host allowlist identifiers, never shell commands. No user data belongs in the registry.",
+          "additionalProperties": false,
+          "required": ["login"],
+          "properties": {
+            "login": { "enum": ["codex-device", "claude-token", "grok-device", "opencode-auth", "fx-login", "kiro-login", "gemini", "copilot", "kimi", "pi", "hermes"] },
+            "credential": { "type": "string", "pattern": "^\\.?[a-zA-Z0-9_-]+(?:/\\.?[a-zA-Z0-9_-]+)*\\.json$" },
+            "identity": { "enum": ["profile", "id-token", "providers"] },
+            "history": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^\\.?[a-zA-Z0-9_-]+(?:/\\.?[a-zA-Z0-9_-]+)*(?:\\.db)?$" } }
+          }
+        },
         "modes": {
           "type": "array",
           "items": {

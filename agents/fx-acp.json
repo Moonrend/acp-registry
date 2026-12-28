@@ -32,6 +32,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "fx-login" },
     "modes": [
       "self",
       "oauth",

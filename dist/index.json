@@ -422,6 +422,14 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "claude-token",
+          "credential": ".claude/.credentials.json",
+          "identity": "profile",
+          "history": [
+            ".claude/projects"
+          ]
+        },
         "modes": [
           "self",
           "oauth",
@@ -657,6 +665,15 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "codex-device",
+          "credential": ".codex/auth.json",
+          "identity": "id-token",
+          "history": [
+            ".codex/sessions",
+            ".codex/archived_sessions"
+          ]
+        },
         "modes": [
           "self",
           "oauth",
@@ -1472,6 +1489,9 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "fx-login"
+        },
         "modes": [
           "self",
           "oauth",
@@ -1579,6 +1599,14 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "gemini",
+          "credential": ".gemini/oauth_creds.json",
+          "identity": "id-token",
+          "history": [
+            ".gemini/tmp"
+          ]
+        },
         "modes": [
           "self",
           "oauth",
@@ -1605,7 +1633,7 @@
             "action": "terminal",
             "label": "GitHub 登录",
             "steps": [
-              "在 Copilot 中输入 /login，按提示验证 GitHub 账号",
+              "打开终端给出的 GitHub 验证链接，输入设备码并授权",
               "返回后在新会话确认账号"
             ],
             "fields": []
@@ -1661,6 +1689,12 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "copilot",
+          "history": [
+            ".copilot/session-state"
+          ]
+        },
         "modes": [
           "self",
           "oauth",
@@ -1971,6 +2005,14 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "grok-device",
+          "credential": ".grok/auth.json",
+          "identity": "id-token",
+          "history": [
+            ".grok/sessions"
+          ]
+        },
         "modes": [
           "self",
           "oauth",
@@ -2125,6 +2167,11 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "hermes",
+          "credential": "auth.json",
+          "identity": "profile"
+        },
         "modes": [
           "self",
           "api_key"
@@ -2394,7 +2441,7 @@
             "action": "terminal",
             "label": "Kimi 账号",
             "steps": [
-              "在旧版 Kimi CLI 中输入 /login，按提示完成授权",
+              "按 kimi login 的提示打开验证链接并完成授权",
               "返回后在新会话确认账号"
             ],
             "fields": []
@@ -2438,6 +2485,14 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "kimi",
+          "credential": ".kimi/credentials/kimi-code.json",
+          "identity": "profile",
+          "history": [
+            ".kimi/sessions"
+          ]
+        },
         "modes": [
           "self",
           "oauth"
@@ -2489,6 +2544,9 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "kiro-login"
+        },
         "modes": [
           "self"
         ]
@@ -2875,6 +2933,15 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "opencode-auth",
+          "credential": ".local/share/opencode/auth.json",
+          "identity": "providers",
+          "history": [
+            ".local/share/opencode/opencode.db",
+            ".local/share/opencode/storage"
+          ]
+        },
         "modes": [
           "self",
           "oauth",
@@ -2905,7 +2972,7 @@
             "action": "terminal",
             "label": "提供商登录",
             "steps": [
-              "在 pi 中输入 /login，选择提供商并确认授权",
+              "从 /login 菜单选择提供商并确认授权。如果菜单尚未打开，请输入 /login",
               "返回后在新会话确认账号"
             ],
             "fields": []
@@ -2974,6 +3041,14 @@
         ]
       },
       "auth": {
+        "account": {
+          "login": "pi",
+          "credential": ".pi/agent/auth.json",
+          "identity": "providers",
+          "history": [
+            ".pi/agent/sessions"
+          ]
+        },
         "modes": [
           "self",
           "oauth",
@@ -3382,5 +3457,5 @@
       "homepage": "https://github.com/vinhnx/VTCode"
     }
   ],
-  "digest": "64ab7eaaa91cdee4"
+  "digest": "748e39832f610562"
 }

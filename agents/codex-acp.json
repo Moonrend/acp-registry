@@ -55,6 +55,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "codex-device", "credential": ".codex/auth.json", "identity": "id-token", "history": [".codex/sessions", ".codex/archived_sessions"] },
     "modes": [
       "self",
       "oauth",

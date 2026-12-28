@@ -16,6 +16,7 @@ test('v1 consumers retain profile identities and receive only public metadata', 
   assert.equal(byId('kiro-acp').profileId,'kiro');
   for (const row of index.agents) {
     assert.deepEqual(row.ui, byId(row.id).ui);
+    assert.deepEqual(row.auth.account, byId(row.id).auth?.account);
     assert.deepEqual(Object.keys(row.dist),['kind']);
     assert.ok(!agents.some(a => a.id !== row.id && a.profileId === row.id));
   }
@@ -23,6 +24,8 @@ test('v1 consumers retain profile identities and receive only public metadata', 
 
 test('reject executable props, markup, invalid field bindings and unsupported actions', () => {
   for (const mutate of [
+    a=>a.auth.account.login='bash -c anything', a=>a.auth.account.credential='../auth.json',
+    a=>a.auth.account.history=['/workspace'], a=>a.auth.account.token='secret',
     a=>a.ui.script='x', a=>a.ui.status.ready='<b>ok</b>', a=>a.ui.flows[0].url='https://example.invalid',
     a=>a.ui.flows[0].action='run', a=>a.ui.flows[0].steps=[], a=>a.ui.flows[0].fields=['api_key'],
     a=>a.ui.flows.push(a.ui.flows[1]), a=>a.ui.flows[1].fields=['oauth_token'],

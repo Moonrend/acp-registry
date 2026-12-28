@@ -26,6 +26,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "pi", "credential": ".pi/agent/auth.json", "identity": "providers", "history": [".pi/agent/sessions"] },
     "modes": [
       "self",
       "oauth",
@@ -48,7 +49,7 @@
         "action": "terminal",
         "label": "提供商登录",
         "steps": [
-          "在 pi 中输入 /login，选择提供商并确认授权",
+          "从 /login 菜单选择提供商并确认授权。如果菜单尚未打开，请输入 /login",
           "返回后在新会话确认账号"
         ],
         "fields": []

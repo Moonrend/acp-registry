@@ -26,6 +26,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "copilot", "history": [".copilot/session-state"] },
     "modes": [
       "self",
       "oauth",
@@ -45,7 +46,7 @@
         "action": "terminal",
         "label": "GitHub 登录",
         "steps": [
-          "在 Copilot 中输入 /login，按提示验证 GitHub 账号",
+          "打开终端给出的 GitHub 验证链接，输入设备码并授权",
           "返回后在新会话确认账号"
         ],
         "fields": []

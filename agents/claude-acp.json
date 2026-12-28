@@ -58,6 +58,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "claude-token", "credential": ".claude/.credentials.json", "identity": "profile", "history": [".claude/projects"] },
     "modes": [
       "self",
       "oauth",

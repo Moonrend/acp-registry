@@ -46,6 +46,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "gemini", "credential": ".gemini/oauth_creds.json", "identity": "id-token", "history": [".gemini/tmp"] },
     "modes": [
       "self",
       "oauth",

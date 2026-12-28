@@ -28,6 +28,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "kimi", "credential": ".kimi/credentials/kimi-code.json", "identity": "profile", "history": [".kimi/sessions"] },
     "modes": [
       "self",
       "oauth"
@@ -42,7 +43,7 @@
         "action": "terminal",
         "label": "Kimi 账号",
         "steps": [
-          "在旧版 Kimi CLI 中输入 /login，按提示完成授权",
+          "按 kimi login 的提示打开验证链接并完成授权",
           "返回后在新会话确认账号"
         ],
         "fields": []

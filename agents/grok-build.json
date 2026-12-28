@@ -27,6 +27,7 @@
     ]
   },
   "auth": {
+    "account": { "login": "grok-device", "credential": ".grok/auth.json", "identity": "id-token", "history": [".grok/sessions"] },
     "modes": [
       "self",
       "oauth",
