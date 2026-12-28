@@ -1,11 +1,11 @@
 {
   "id": "glm-acp-agent",
   "name": "GLM Agent",
-  "version": "1.8.0",
+  "version": "1.21.1",
   "profileId": "glm-acp-agent",
   "dist": {
     "kind": "npx",
-    "package": "glm-acp-agent@1.8.0"
+    "package": "glm-acp-agent@1.21.1"
   },
   "storage": {
     "mode": "files",
@@ -27,6 +27,45 @@
     "modes": [
       "self",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "Z_AI_API_KEY"
     ]
+  },
+  "homepage": "https://github.com/stefandevo/glm-acp-agent",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 Z.AI API Key",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "按 GLM Agent 的提示配置服务区域与密钥",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "核对 GLM 服务区域和订阅对应的端点"
   }
 }

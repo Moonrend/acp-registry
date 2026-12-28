@@ -1,11 +1,11 @@
 {
   "id": "nova",
   "name": "Nova",
-  "version": "1.1.37",
+  "version": "1.1.71",
   "profileId": "nova",
   "dist": {
     "kind": "npx",
-    "package": "@compass-ai/nova@1.1.37",
+    "package": "@compass-ai/nova@1.1.71",
     "args": [
       "acp"
     ]
@@ -28,8 +28,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/Compass-Agentic-Platform/nova",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "按 Nova 提示配置服务和账号",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "核对 Nova 的区域与凭据来源"
   }
 }

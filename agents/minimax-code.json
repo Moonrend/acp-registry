@@ -1,0 +1,57 @@
+{
+  "id": "minimax-code",
+  "name": "MiniMax Code",
+  "version": "0.9.3",
+  "profileId": "minimax-code",
+  "dist": {
+    "kind": "npx",
+    "package": "@minimax-ai/code-acp@0.9.3",
+    "args": [
+      "acp"
+    ]
+  },
+  "storage": {
+    "mode": "state-home",
+    "xdg": true,
+    "artifacts": [
+      {
+        "durable": "home",
+        "runtime": "home",
+        "sync": "exit",
+        "when": [
+          "self",
+          "oauth"
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "modes": [
+      "self"
+    ]
+  },
+  "homepage": "https://agent.minimax.io",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "根据 MiniMax Code 提示选择服务区域并登录",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查区域和 Coding Plan 访问权"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "id": "dirac",
   "name": "Dirac",
-  "version": "0.5.10",
+  "version": "0.6.9",
   "profileId": "dirac",
   "dist": {
     "kind": "npx",
-    "package": "dirac-cli@0.5.10",
+    "package": "dirac-cli@0.6.9",
     "args": [
       "--acp"
     ]
@@ -30,6 +30,9 @@
     "modes": [
       "self",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "DIRAC_API_KEY"
     ]
   },
   "integration": {
@@ -40,5 +43,51 @@
       "DIRAC_BASE_URL": "${managed.zakura_base_url}",
       "DIRAC_MODEL": "${managed.model}"
     }
+  },
+  "homepage": "https://github.com/dirac-run/dirac",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 Dirac 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "route",
+        "action": "route",
+        "label": "Zakura 路由",
+        "steps": [
+          "沿用空间的模型授权，无需填写个人密钥",
+          "在新会话选择空间已授权的模型"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 Dirac 中选择原生提供商",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "网关失败请检查模型名称与兼容端点"
   }
 }

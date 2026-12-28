@@ -1,11 +1,11 @@
 {
   "id": "grok-build",
   "name": "Grok Build",
-  "version": "1.0.24",
+  "version": "1.0.121",
   "profileId": "grok",
   "dist": {
     "kind": "npx",
-    "package": "@xai-official/grok@1.0.24",
+    "package": "@xai-official/grok@1.0.121",
     "args": [
       "agent",
       "stdio"
@@ -31,9 +31,71 @@
       "self",
       "oauth",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "XAI_API_KEY",
+      "GROK_API_KEY"
     ]
   },
   "integration": {
     "zakuraRoute": true
+  },
+  "homepage": "https://x.ai/cli",
+  "ui": {
+    "primary": "oauth",
+    "flows": [
+      {
+        "mode": "oauth",
+        "action": "terminal",
+        "label": "Grok 账号",
+        "steps": [
+          "在 Grok 终端选择账号登录，按提示确认设备",
+          "返回后在新会话确认账号"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 xAI 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key",
+          "model",
+          "base_url"
+        ]
+      },
+      {
+        "mode": "route",
+        "action": "route",
+        "label": "Zakura 路由",
+        "steps": [
+          "沿用空间的模型授权，无需填写个人密钥",
+          "在新会话选择空间已授权的模型"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "已有配置",
+        "steps": [
+          "确认此代理在当前登录目录中已完成配置",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "设备授权超时请取消后重试，检查 xAI 账号权限"
   }
 }

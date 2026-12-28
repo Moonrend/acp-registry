@@ -113,7 +113,7 @@ function smokeTest(ref, loginRequiredPattern = null) {
   });
 }
 
-const all = loadAgents();
+const all = loadAgents().filter(a => a.lifecycle !== "withdrawn");
 const targets = ONLY.length ? all.filter((a) => ONLY.includes(a.id)) : all;
 
 if (ONLY.length) {

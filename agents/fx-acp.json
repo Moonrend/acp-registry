@@ -1,14 +1,14 @@
 {
   "id": "fx-acp",
   "name": "fx",
-  "version": "0.0.7",
+  "version": "0.0.21",
   "profileId": "fx",
   "homepage": "https://fx.sh",
-  "description": "fx CLI\uff08fx acp\uff09\u2014 Vercel AI Gateway \u9a71\u52a8\u7684\u7f16\u7801\u4ee3\u7406",
+  "description": "fx CLI（fx acp）— Vercel AI Gateway 驱动的编码代理",
   "dist": {
     "kind": "binary",
-    "archive": "https://releases.fx.sh/v0.0.7/fx-linux-x86_64.tar.gz",
-    "sha256": "c5787ea041d3b5521ec675f1ada78f30cf1b11021ffcac48b4969cf5beb65c45",
+    "archive": "https://releases.fx.sh/v0.0.21/fx-linux-x86_64.tar.gz",
+    "sha256": "60aed37d851e524c262187e4b7a3403ed6a85581f0dbf735a1f71b01467a22b1",
     "cmd": "fx",
     "args": [
       "acp"
@@ -36,6 +36,9 @@
       "self",
       "oauth",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "AI_GATEWAY_API_KEY"
     ]
   },
   "smoke": {
@@ -44,5 +47,62 @@
   "integration": {
     "preinstalled": true,
     "zakuraRoute": true
+  },
+  "ui": {
+    "primary": "oauth",
+    "flows": [
+      {
+        "mode": "oauth",
+        "action": "terminal",
+        "label": "Vercel 登录",
+        "steps": [
+          "在终端通过 fx login 完成 Vercel 授权",
+          "返回后在新会话确认账号"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 AI Gateway 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key",
+          "base_url",
+          "model"
+        ]
+      },
+      {
+        "mode": "route",
+        "action": "route",
+        "label": "Zakura 路由",
+        "steps": [
+          "沿用空间的模型授权，无需填写个人密钥",
+          "在新会话选择空间已授权的模型"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "已有配置",
+        "steps": [
+          "确认此代理在当前登录目录中已完成配置",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "核对 AI Gateway 的团队、项目与模型权限"
   }
 }

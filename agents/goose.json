@@ -1,16 +1,16 @@
 {
   "id": "goose",
   "name": "goose",
-  "version": "1.49.0",
+  "version": "1.64.0",
   "profileId": "goose",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/block/goose/releases/download/v1.49.0/goose-x86_64-unknown-linux-gnu.tar.bz2",
-    "sha256": "c631a55e7d826d28c3bcd87b71a0aaecc9612f5a44e6c0d01e7a5b82dd8b7143",
+    "archive": "https://github.com/block/goose/releases/download/v1.64.0/goose-x86_64-unknown-linux-gnu.tar.bz2",
     "cmd": "./goose",
     "args": [
       "acp"
-    ]
+    ],
+    "sha256": "60d18abe7a93a38b4986192e317e11346761c4d25a5bd6faf831a1fc3246f4ad"
   },
   "storage": {
     "mode": "files",
@@ -32,6 +32,9 @@
     "modes": [
       "self",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "OPENAI_API_KEY"
     ]
   },
   "integration": {
@@ -43,5 +46,51 @@
       "OPENAI_HOST": "${managed.zakura_base_url}",
       "OPENAI_BASE_PATH": "chat/completions"
     }
+  },
+  "homepage": "https://github.com/block/goose",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 OpenAI 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "route",
+        "action": "route",
+        "label": "Zakura 路由",
+        "steps": [
+          "沿用空间的模型授权，无需填写个人密钥",
+          "在新会话选择空间已授权的模型"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 Goose 中选择提供商并配置模型",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查提供商是否已启用，确认模型名"
   }
 }

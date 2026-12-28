@@ -1,16 +1,17 @@
 {
   "id": "antigravity-acp",
   "name": "Google Antigravity",
-  "version": "1.1.1",
+  "version": "1.6.2",
   "profileId": "antigravity-acp",
   "dist": {
     "kind": "binary",
-    "archive": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-agy_acp_server_1.1.1-linux-x86_64.zip",
-    "sha256": "38f62d01b32deb0907b3d39a71ec301fd36369f6ffd1cf262d4af385177f79df",
-    "cmd": "./agy_acp_server.par",
+    "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/linux-x64/cli_linux_x64.tar.gz",
+    "cmd": "./antigravity",
     "args": [
-      "--uid="
-    ]
+      "acp",
+      "--process-per-session"
+    ],
+    "sha256": "5d27b2b25f8a142815bf412d9a0bbde5e0cba4839f04616e6032f142b190736a"
   },
   "storage": {
     "mode": "files",
@@ -30,8 +31,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://antigravity.google/docs/ide/extensions",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 Antigravity CLI 中选择 Google 账号",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "确认账号有 Antigravity 访问权，再重新授权"
   }
 }

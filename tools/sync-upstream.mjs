@@ -1,116 +1,63 @@
 #!/usr/bin/env node
-// Reconciles declarations against the upstream ACP registry.
-//   node tools/sync-upstream.mjs           # report drift
-//   node tools/sync-upstream.mjs --write   # apply version/dist updates
-//   node tools/sync-upstream.mjs --check   # exit 1 on drift (CI)
-//
-// Local policy fields (profileId, storage, auth) are never touched;
-// only upstream-owned facts (version, package, archive, cmd, args) move.
-import fs from "node:fs";
-import path from "node:path";
-import { createHash } from "node:crypto";
-import { loadAgents, AGENTS_DIR } from "./lib.mjs";
+// --check reports actionable drift. --write updates only reviewed distribution types.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
+import { AGENTS_DIR, loadAgents } from './lib.mjs';
 
-const UPSTREAM =
-  process.env.ACP_REGISTRY_URL ??
-  "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json";
-
-const WRITE = process.argv.includes("--write");
-const CHECK = process.argv.includes("--check");
-
-async function sha256(url) {
-  const res = await fetch(url, { redirect: "follow" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const hash = createHash("sha256");
-  for await (const chunk of res.body) hash.update(chunk);
-  return hash.digest("hex");
-}
-
-const res = await fetch(UPSTREAM);
-if (!res.ok) {
-  console.error(`failed to fetch upstream registry: HTTP ${res.status}`);
-  process.exit(2);
-}
-const upstream = await res.json();
-const byId = new Map();
-for (const entry of upstream.agents ?? upstream.servers ?? []) {
-  byId.set(entry.id ?? entry.name, entry);
-}
-
-const local = loadAgents();
-const changes = [];
-const warnings = [];
-
-for (const agent of local) {
-  const up = byId.get(agent.id);
-  if (!up) {
-    // Every declaration is published, so any agent vanishing upstream means we
-    // would keep shipping an image nobody maintains.
-    changes.push({
-      id: agent.id,
-      kind: "missing-upstream",
-      detail: "no longer present in upstream registry",
-    });
+const url = process.env.ACP_REGISTRY_URL ?? 'https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json';
+const write = process.argv.includes('--write');
+const res = await fetch(url);
+if (!res.ok) throw Error(`Registry HTTP ${res.status}`);
+const data = await res.json();
+const entries = new Map((data.agents ?? data.servers).map(a => [a.id, a]));
+if (!entries.size) throw Error('Empty upstream registry');
+const ids = new Map([['kiro-acp','kiro'], ['kimi-code-v2','kimi-code']]);
+// These have a separate release channel, an upstream quarantine or a known
+// prerelease tag. Never overwrite them with a blind CDN version substitution.
+const manual = new Set(['claude-acp','fx-acp','hermes-acp','dsh','fast-agent','minion-code','vtcode','deepagents','grok-build','kilo','mistral-vibe']);
+let drift = 0;
+for (const a of loadAgents()) {
+  const key = ids.get(a.id) ?? a.id;
+  const up = entries.get(key);
+  entries.delete(key);
+  if (a.lifecycle === 'withdrawn' || manual.has(a.id)) {
+    console.log(`review ${a.id}: local ${a.version}, CDN ${up?.version ?? '—'}`);
     continue;
   }
-  const upVersion = up.version ?? up.latestVersion;
-  if (upVersion && upVersion !== agent.version) {
-    changes.push({ id: agent.id, kind: "version", from: agent.version, to: upVersion, entry: up, agent });
+  const d = a.dist;
+  const candidate = up?.distribution?.[d.kind];
+  const next = d.kind === 'binary' ? candidate?.['linux-x86_64'] : candidate;
+  if (!next || !up.version || (d.kind === 'binary' ? !next.archive || !next.cmd : !next.package)) {
+    console.error(`! ${a.id}: missing or changed distribution, review manually`);
+    drift++;
+    continue;
   }
-}
-
-for (const id of byId.keys()) {
-  if (!local.some((a) => a.id === id)) {
-    warnings.push({ id, kind: "new-upstream", detail: "present upstream but not declared here" });
+  const proposed = {kind:d.kind, ...next};
+  for (const k of ['constraints','extraPackages']) if (d[k]) proposed[k] = d[k];
+  if (d.kind === 'binary' && next.archive === d.archive && !next.sha256) proposed.sha256 = d.sha256;
+  if (a.version === up.version && isDeepStrictEqual(d, proposed)) continue;
+  drift++;
+  console.log(`~ ${a.id}: ${a.version} -> ${up.version} (distribution changed)`);
+  if (!write) continue;
+  if (d.kind === 'binary') {
+    if (next.archive === d.archive && a.version !== up.version) throw Error(`${a.id}: unchanged archive for new version`);
+    if (new URL(next.archive).protocol !== 'https:') throw Error('Expected HTTPS');
+    const asset = await fetch(next.archive);
+    if (!asset.ok) throw Error(`${a.id}: HTTP ${asset.status}`);
+    const hash = createHash('sha256');
+    for await (const chunk of asset.body) hash.update(chunk);
+    const sum = hash.digest('hex');
+    if (proposed.sha256 && proposed.sha256 !== sum) throw Error(`${a.id}: checksum mismatch`);
+    proposed.sha256 = sum;
+  } else {
+    const suffix = d.kind === 'npx' ? '@' : '==';
+    const expected = d.package.slice(0, d.package.lastIndexOf(suffix)) + suffix + up.version;
+    if (next.package !== expected) throw Error(`${a.id}: changed or unpinned package, review manually`);
   }
+  fs.writeFileSync(path.join(AGENTS_DIR, `${a.id}.json`), JSON.stringify({...a, version:up.version, dist:proposed}, null, 2)+'\n');
 }
-
-if (!changes.length && !warnings.length) {
-  console.log(`✓ in sync with upstream (${local.length} declarations)`);
-  process.exit(0);
-}
-
-for (const c of changes) {
-  console.log(c.kind === "version" ? `~ ${c.id}: ${c.from} -> ${c.to}` : `! ${c.id}: ${c.detail}`);
-}
-for (const w of warnings) console.log(`  · ${w.id}: ${w.detail}`);
-
-if (CHECK) process.exit(changes.length ? 1 : 0);
-
-if (WRITE) {
-  let applied = 0;
-  for (const c of changes.filter((x) => x.kind === "version")) {
-    const { agent, entry } = c;
-    agent.version = c.to;
-    const d = agent.dist;
-    if (d.kind === "npx" || d.kind === "uvx") {
-      const pkgName = (d.package ?? "").split("@").slice(0, -1).join("@") || d.package;
-      if (pkgName) d.package = `${pkgName}@${c.to}`;
-    }
-    if (d.kind === "binary") {
-      // Upstream nests per-platform artifacts under distribution.binary.
-      // Reading entry.archive directly always yields undefined, which silently
-      // bumped the version while leaving the old archive URL and checksum.
-      const platform = d.platform ?? "linux-x86_64";
-      const upBin = entry.distribution?.binary?.[platform] ?? entry.binary?.[platform];
-      const nextArchive = upBin?.archive ?? entry.archive ?? entry.download?.url;
-      if (upBin?.sha256) d.sha256 = upBin.sha256;
-      if (nextArchive && nextArchive !== d.archive) {
-        d.archive = nextArchive;
-        // Version moved, so the old checksum is meaningless — re-pin it.
-        try {
-          d.sha256 = await sha256(nextArchive);
-        } catch (err) {
-          console.error(`  ✗ ${agent.id}: could not checksum new archive: ${err.message}`);
-          continue;
-        }
-      }
-    }
-    fs.writeFileSync(
-      path.join(AGENTS_DIR, `${agent.id}.json`),
-      `${JSON.stringify(agent, null, 2)}\n`,
-    );
-    applied++;
-  }
-  console.log(`\napplied ${applied} update(s); run tools/build-index.mjs next`);
-}
+for (const id of entries.keys()) if (id !== 'opencode-v2') console.log(`+ ${id}: review new entry`);
+console.log(`${drift} distribution change(s)`);
+if (process.argv.includes('--check') && drift) process.exitCode = 1;

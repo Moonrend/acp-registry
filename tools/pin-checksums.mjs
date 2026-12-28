@@ -31,17 +31,6 @@ for (const agent of targets) {
   process.stdout.write(`${agent.id} ... `);
   const sum = await sha256(agent.dist.archive);
   agent.dist.sha256 = sum;
-  // Rebuild dist so sha256 sits next to archive rather than at the end.
-  const d = agent.dist;
-  agent.dist = {
-    kind: d.kind,
-    ...(d.package ? { package: d.package } : {}),
-    ...(d.archive ? { archive: d.archive } : {}),
-    ...(d.sha256 ? { sha256: d.sha256 } : {}),
-    ...(d.cmd ? { cmd: d.cmd } : {}),
-    ...(d.args ? { args: d.args } : {}),
-    ...(d.env ? { env: d.env } : {}),
-  };
   fs.writeFileSync(
     path.join(AGENTS_DIR, `${agent.id}.json`),
     `${JSON.stringify(agent, null, 2)}\n`,

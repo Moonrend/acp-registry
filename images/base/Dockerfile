@@ -13,7 +13,8 @@
 # corust-agent needs GLIBC_2.38), which fail at load time with
 # "version `GLIBC_2.3x' not found". trixie ships glibc 2.41 and satisfies
 # every published adapter today, so the whole fleet shares one base.
-FROM node:22-trixie-slim
+# Kimi Code 2 requires Node >=24.15 and dsh requires >=24.22.3.
+FROM node:24-trixie-slim
 
 # ca-certificates: TLS to model APIs. git: agents that inspect repo state.
 # ripgrep: several agents shell out to `rg` for search.

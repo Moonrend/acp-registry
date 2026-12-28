@@ -1,11 +1,11 @@
 {
   "id": "cline",
   "name": "Cline",
-  "version": "3.0.61",
+  "version": "3.0.77",
   "profileId": "cline",
   "dist": {
     "kind": "npx",
-    "package": "cline@3.0.61",
+    "package": "cline@3.0.77",
     "args": [
       "--acp"
     ]
@@ -28,8 +28,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/cline/cline",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 Cline 中选择提供商并完成授权",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查 Cline 的提供商设置和模型权限"
   }
 }

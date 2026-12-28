@@ -6,11 +6,11 @@
   "dist": {
     "kind": "binary",
     "archive": "https://downloads.poolside.ai/pool/v1.0.16/pool-linux-amd64.tar.gz",
-    "sha256": "e86aa8c9feef003540673ab494e91bfadc273218d531c43d662cafb69e464146",
     "cmd": "./pool-linux-amd64",
     "args": [
       "acp"
-    ]
+    ],
+    "sha256": "e86aa8c9feef003540673ab494e91bfadc273218d531c43d662cafb69e464146"
   },
   "storage": {
     "mode": "files",
@@ -30,8 +30,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/poolsideai/pool",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "使用组织提供的 Poolside 登录信息",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查 Poolside 实例和工作区授权"
   }
 }

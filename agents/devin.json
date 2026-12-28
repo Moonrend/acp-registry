@@ -1,16 +1,16 @@
 {
   "id": "devin",
   "name": "Devin",
-  "version": "3000.6.14",
+  "version": "3000.18.13",
   "profileId": "devin",
   "dist": {
     "kind": "binary",
-    "archive": "https://static.devin.ai/cli/3000.6.14/devin-3000.6.14-x86_64-unknown-linux.tar.gz",
-    "sha256": "28cf64c1df9f58ccd063fb7e6fd6e9391073c585b733449371485e1ef8a3e6db",
+    "archive": "https://static.devin.ai/cli/3000.18.13/devin-3000.18.13-x86_64-unknown-linux.tar.gz",
     "cmd": "./bin/devin",
     "args": [
       "acp"
-    ]
+    ],
+    "sha256": "1edcb419fd3b1327624c2458d7d08db653a7619a6b57831076a7fe6c89f3589d"
   },
   "storage": {
     "mode": "files",
@@ -32,6 +32,45 @@
     "modes": [
       "self",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "DEVIN_API_KEY"
     ]
+  },
+  "homepage": "https://github.com/CognitionAI/devin-cli",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 Devin 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "使用有 Devin CLI 权限的组织账号登录",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查 Devin 团队授权和组织选择"
   }
 }

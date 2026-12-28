@@ -1,11 +1,11 @@
 {
   "id": "gemini",
   "name": "Gemini CLI",
-  "version": "0.58.0",
+  "version": "0.74.1",
   "profileId": "gemini-cli",
   "dist": {
     "kind": "npx",
-    "package": "@google/gemini-cli@0.58.0",
+    "package": "@google/gemini-cli@0.74.1",
     "args": [
       "--acp"
     ]
@@ -17,11 +17,30 @@
     },
     "artifacts": [
       {
-        "durable": ".credentials.json",
-        "runtime": ".credentials.json",
+        "durable": ".gemini/oauth_creds.json",
+        "runtime": ".gemini/oauth_creds.json",
         "sync": "exit",
         "when": [
-          "self"
+          "self",
+          "oauth"
+        ]
+      },
+      {
+        "durable": ".gemini/google_accounts.json",
+        "runtime": ".gemini/google_accounts.json",
+        "sync": "exit",
+        "when": [
+          "self",
+          "oauth"
+        ]
+      },
+      {
+        "durable": ".gemini/settings.json",
+        "runtime": ".gemini/settings.json",
+        "sync": "exit",
+        "when": [
+          "self",
+          "oauth"
         ]
       }
     ]
@@ -31,6 +50,57 @@
       "self",
       "oauth",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "GEMINI_API_KEY",
+      "GOOGLE_API_KEY"
     ]
+  },
+  "homepage": "https://github.com/google-gemini/gemini-cli",
+  "ui": {
+    "primary": "oauth",
+    "flows": [
+      {
+        "mode": "oauth",
+        "action": "terminal",
+        "label": "Google 登录",
+        "steps": [
+          "在 Gemini CLI 中选择 Google 登录，在浏览器确认",
+          "返回后在新会话确认账号"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 Gemini 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key",
+          "model"
+        ]
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "已有配置",
+        "steps": [
+          "确认此代理在当前登录目录中已完成配置",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "无法回调时回到终端查看提示，或改用 Gemini API Key"
   }
 }

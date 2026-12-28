@@ -1,15 +1,15 @@
 {
   "id": "kiro-acp",
   "name": "Kiro CLI",
-  "version": "2.21.1",
+  "version": "3.14.0",
   "profileId": "kiro",
   "homepage": "https://kiro.dev",
   "description": "AWS Kiro CLI（kiro-cli acp）— 支持 AGENTS.md、Skills 与 MCP",
   "dist": {
     "kind": "binary",
-    "archive": "https://prod.download.cli.kiro.dev/stable/latest/kirocli-x86_64-linux.zip",
-    "sha256": "1f81a69b2a5d49fc74793d8805e6c31650b78e957ebcf54e90877a8e72f4b0a1",
-    "cmd": "kiro-cli",
+    "archive": "https://prod.download.cli.kiro.dev/stable/3.14.0/kirocli-x86_64-linux.tar.gz",
+    "sha256": "bd4b2664823f832994701aca7658d58ba6fd438c35f1146b6e34f5feed424852",
+    "cmd": "./kirocli/bin/kiro-cli",
     "args": [
       "acp"
     ]
@@ -32,5 +32,28 @@
   },
   "smoke": {
     "loginRequiredPattern": "You are not logged in, please log in with kiro-cli login"
+  },
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 Kiro CLI 选择登录方式，按提示确认设备码",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查 Builder ID 或组织入口，设备码过期请重新登录"
   }
 }
