@@ -1,12 +1,11 @@
 {
   "id": "vtcode",
   "name": "VT Code",
-  "version": "0.96.14",
+  "version": "0.195.2",
   "profileId": "vtcode",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/vinhnx/VTCode/releases/download/0.96.14/vtcode-0.96.14-x86_64-unknown-linux-gnu.tar.gz",
-    "sha256": "37857dab5c9f758d8a7d2e409feca12ca508682be049c47786f45a5517e438ed",
+    "archive": "https://github.com/vinhnx/VTCode/releases/download/0.195.2/vtcode-0.195.2-x86_64-unknown-linux-gnu.tar.gz",
     "cmd": "./vtcode",
     "args": [
       "acp"
@@ -14,7 +13,8 @@
     "env": {
       "VT_ACP_ENABLED": "1",
       "VT_ACP_ZED_ENABLED": "1"
-    }
+    },
+    "sha256": "11c5190e9013357de7000e153d15c87e6df96ebc57aebc261ec57a4958f71e00"
   },
   "storage": {
     "mode": "files",
@@ -34,8 +34,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/vinhnx/VTCode",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 VT Code 中选择提供商与模型",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "请确认使用 Linux 版并启用 ACP 支持"
   }
 }

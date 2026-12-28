@@ -6,11 +6,11 @@
   "dist": {
     "kind": "binary",
     "archive": "https://github.com/stakpak/agent/releases/download/v0.3.88/stakpak-linux-x86_64.tar.gz",
-    "sha256": "1e923d6b632e6bda743b3f48c40914f657853478647c26d0a47729a7728490c6",
     "cmd": "./stakpak",
     "args": [
       "acp"
-    ]
+    ],
+    "sha256": "1e923d6b632e6bda743b3f48c40914f657853478647c26d0a47729a7728490c6"
   },
   "storage": {
     "mode": "files",
@@ -32,6 +32,45 @@
     "modes": [
       "self",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "STAKPAK_API_KEY"
     ]
+  },
+  "homepage": "https://github.com/stakpak/agent",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 Stakpak API Key",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 Stakpak CLI 中连接工作区",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查 Stakpak 组织和项目的授权范围"
   }
 }

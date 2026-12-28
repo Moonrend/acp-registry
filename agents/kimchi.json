@@ -1,0 +1,76 @@
+{
+  "id": "kimchi",
+  "name": "Kimchi",
+  "version": "1.70.1",
+  "profileId": "kimchi",
+  "dist": {
+    "kind": "binary",
+    "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.70.1/kimchi_linux_amd64.tar.gz",
+    "sha256": "672db0365dde6b1ebba0d3177dc488ead41544f1871b054e3f3bb14b962fc211",
+    "cmd": "./bin/kimchi",
+    "args": [
+      "--mode",
+      "acp"
+    ]
+  },
+  "storage": {
+    "mode": "state-home",
+    "xdg": true,
+    "artifacts": [
+      {
+        "durable": "home",
+        "runtime": "home",
+        "sync": "exit",
+        "when": [
+          "self",
+          "oauth"
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "modes": [
+      "self",
+      "api_key"
+    ],
+    "apiKeyEnv": [
+      "KIMCHI_API_KEY"
+    ]
+  },
+  "homepage": "https://github.com/getkimchi/kimchi",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 Kimchi API Key",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "组织单点登录",
+        "steps": [
+          "先为 Kimchi 配置所需的模型提供商",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "分别核对参与任务的模型访问权"
+  }
+}

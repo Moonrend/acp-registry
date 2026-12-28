@@ -1,11 +1,11 @@
 {
   "id": "auggie",
   "name": "Auggie CLI",
-  "version": "0.36.0",
+  "version": "1.3.1",
   "profileId": "auggie",
   "dist": {
     "kind": "npx",
-    "package": "@augmentcode/auggie@0.36.0",
+    "package": "@augmentcode/auggie@1.3.1",
     "args": [
       "--acp"
     ],
@@ -31,8 +31,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/augmentcode/auggie",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "用组织的 Augment 账号登录 Auggie",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查组织域名和席位，重新发起登录"
   }
 }

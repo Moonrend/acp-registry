@@ -1,11 +1,12 @@
 {
   "id": "deepagents",
   "name": "DeepAgents",
-  "version": "0.1.7",
+  "version": "0.1.48",
   "profileId": "deepagents",
   "dist": {
     "kind": "npx",
-    "package": "deepagents-acp@0.1.7"
+    "package": "deepagents-acp@0.1.48",
+    "args": []
   },
   "storage": {
     "mode": "files",
@@ -27,6 +28,45 @@
     "modes": [
       "self",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "ANTHROPIC_API_KEY"
     ]
+  },
+  "homepage": "https://github.com/langchain-ai/deepagentsjs",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 Anthropic API Key",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "配置 DeepAgents 所需的模型提供商",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "启动失败请检查适配器依赖和提供商配置"
   }
 }

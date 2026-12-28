@@ -1,0 +1,8 @@
+{
+  "name": "acp-registry",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-index.mjs",
+    "test": "node --test tools/*.test.mjs && node tools/build-index.mjs --check"
+  }
+}

@@ -28,8 +28,32 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/agentclientprotocol/registry/pull/875",
+  "description": "已撤回，缺少可用的登录与会话入口。请改选其他代理。",
+  "lifecycle": "withdrawn",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "unavailable",
+        "label": "不可用",
+        "steps": [
+          "已撤回，无法建立受支持的会话"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "请改选支持登录的代理"
   }
 }

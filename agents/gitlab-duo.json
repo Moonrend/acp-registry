@@ -1,0 +1,59 @@
+{
+  "id": "gitlab-duo",
+  "name": "GitLab Duo",
+  "version": "10.11.0",
+  "profileId": "gitlab-duo",
+  "dist": {
+    "kind": "binary",
+    "archive": "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.11.0/duo-linux-x64",
+    "cmd": "./duo-linux-x64",
+    "args": [
+      "acp"
+    ],
+    "sha256": "070e5e56713cff55011402f08cb1b7b8fe6aa1503c245a0eda6880385a0a3913"
+  },
+  "storage": {
+    "mode": "state-home",
+    "xdg": true,
+    "artifacts": [
+      {
+        "durable": "home",
+        "runtime": "home",
+        "sync": "exit",
+        "when": [
+          "self",
+          "oauth"
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "modes": [
+      "self"
+    ]
+  },
+  "homepage": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "使用开通 Duo 的 GitLab 实例登录",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "确认实例地址与 Duo 席位，重新授权"
+  }
+}

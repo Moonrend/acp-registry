@@ -1,0 +1,47 @@
+{
+  "id": "dsh",
+  "name": "DeepSeek Harness（预览）",
+  "version": "0.4.0-rc.1",
+  "profileId": "dsh",
+  "homepage": "https://github.com/deepseek-ai/deepseek-harness",
+  "dist": {
+    "kind": "npx",
+    "package": "@deepseek-ai/dsh@0.4.0-rc.1",
+    "args": [
+      "--profile",
+      "acp"
+    ]
+  },
+  "storage": {
+    "mode": "home"
+  },
+  "auth": {
+    "modes": [
+      "self"
+    ]
+  },
+  "lifecycle": "preview",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 DeepSeek Harness 配置提供商，再使用 ACP 配置启动",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "预览版的配置格式可能变化，请核对版本和模型路由"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "bob",
+  "name": "Bob",
+  "version": "2.2.0",
+  "profileId": "bob",
+  "dist": {
+    "kind": "npx",
+    "package": "@ibm/bob@2.2.0",
+    "args": [
+      "acp"
+    ]
+  },
+  "storage": {
+    "mode": "state-home",
+    "xdg": true,
+    "artifacts": [
+      {
+        "durable": "home",
+        "runtime": "home",
+        "sync": "exit",
+        "when": [
+          "self",
+          "oauth"
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "modes": [
+      "self",
+      "api_key"
+    ],
+    "apiKeyEnv": [
+      "BOB_API_KEY"
+    ]
+  },
+  "homepage": "https://bob.ibm.com",
+  "ui": {
+    "primary": "api_key",
+    "flows": [
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 IBM Bob API Key",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key"
+        ]
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "组织单点登录",
+        "steps": [
+          "使用 IBM Bob 账号完成企业登录",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "确认 IBM 组织和产品授权，重新连接"
+  }
+}

@@ -1,11 +1,14 @@
 {
   "id": "codex-acp",
   "name": "Codex",
-  "version": "1.10.0",
+  "version": "2.18.0",
   "profileId": "codex",
   "dist": {
     "kind": "npx",
-    "package": "@agentclientprotocol/codex-acp@1.10.0"
+    "package": "@agentclientprotocol/codex-acp@2.18.0",
+    "extraPackages": [
+      "@openai/codex@0.180.0"
+    ]
   },
   "storage": {
     "mode": "files",
@@ -58,7 +61,8 @@
       "api_key"
     ],
     "apiKeyEnv": [
-      "OPENAI_API_KEY"
+      "OPENAI_API_KEY",
+      "CODEX_API_KEY"
     ],
     "noBrowserEnv": {
       "NO_BROWSER": "1"
@@ -66,5 +70,63 @@
   },
   "integration": {
     "zakuraRoute": true
+  },
+  "homepage": "https://github.com/agentclientprotocol/codex-acp",
+  "ui": {
+    "primary": "oauth",
+    "flows": [
+      {
+        "mode": "oauth",
+        "action": "device",
+        "label": "设备码",
+        "steps": [
+          "获取设备码，在 OpenAI 授权页确认账号",
+          "返回后在新会话确认账号"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 OpenAI 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key",
+          "base_url",
+          "model"
+        ]
+      },
+      {
+        "mode": "route",
+        "action": "route",
+        "label": "Zakura 路由",
+        "steps": [
+          "沿用空间的模型授权，无需填写个人密钥",
+          "在新会话选择空间已授权的模型"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "已有配置",
+        "steps": [
+          "确认此代理在当前登录目录中已完成配置",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "设备码过期请重新获取，文件冲突请改选独立登录目录"
   }
 }

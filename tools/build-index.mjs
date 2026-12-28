@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Compiles agents/*.json into dist/index.json — the single artifact hosts
 // fetch. Hosts should never need to read individual declaration files.
+import "./validate.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -10,7 +11,7 @@ const CHECK = process.argv.includes("--check");
 const OUT_DIR = path.join(ROOT, "dist");
 const OUT_FILE = path.join(OUT_DIR, "index.json");
 
-const agents = loadAgents();
+const agents = loadAgents().filter(a => a.lifecycle !== "withdrawn");
 const index = {
   schemaVersion: 1,
   imagePrefix: IMAGE_PREFIX,
@@ -20,6 +21,8 @@ const index = {
     version: a.version,
     profileId: a.profileId ?? a.id,
     image: imageRef(a),
+    ...(a.lifecycle ? { lifecycle: a.lifecycle } : {}),
+    ...(a.ui ? { ui: a.ui } : {}),
     dist: { kind: a.dist.kind },
     storage: a.storage,
     auth: a.auth ?? { modes: ["self"] },

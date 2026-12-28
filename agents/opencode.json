@@ -1,16 +1,16 @@
 {
   "id": "opencode",
   "name": "OpenCode",
-  "version": "1.18.29",
+  "version": "2.6.7",
   "profileId": "opencode",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/anomalyco/opencode/releases/download/v1.18.29/opencode-linux-x64.tar.gz",
-    "sha256": "ea800b7ff56226b70952126c9fc1e2517ca4c4b5682fd9d3f9e87449697a1194",
+    "archive": "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64.tar.gz",
     "cmd": "./opencode",
     "args": [
       "acp"
-    ]
+    ],
+    "sha256": "528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
   },
   "storage": {
     "mode": "state-home",
@@ -40,10 +40,72 @@
       "self",
       "oauth",
       "api_key"
+    ],
+    "apiKeyEnv": [
+      "OPENAI_API_KEY",
+      "ANTHROPIC_API_KEY"
     ]
   },
   "integration": {
     "zakuraRoute": true,
     "modelPrefix": "zakura/"
+  },
+  "homepage": "https://github.com/anomalyco/opencode",
+  "ui": {
+    "primary": "oauth",
+    "flows": [
+      {
+        "mode": "oauth",
+        "action": "terminal",
+        "label": "连接提供商",
+        "steps": [
+          "在终端选择提供商，按该服务的提示登录",
+          "返回后在新会话确认账号"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "api_key",
+        "action": "key",
+        "label": "API Key",
+        "steps": [
+          "填写 OpenAI 或 Anthropic 密钥",
+          "保存后在新会话验证"
+        ],
+        "fields": [
+          "api_key",
+          "base_url",
+          "model"
+        ]
+      },
+      {
+        "mode": "route",
+        "action": "route",
+        "label": "Zakura 路由",
+        "steps": [
+          "沿用空间的模型授权，无需填写个人密钥",
+          "在新会话选择 zakura/ 开头的模型"
+        ],
+        "fields": []
+      },
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "已有配置",
+        "steps": [
+          "确认此代理在当前登录目录中已完成配置",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "更换提供商后重新选择模型，避免复用旧会话"
   }
 }

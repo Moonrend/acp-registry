@@ -1,11 +1,16 @@
 {
   "id": "autohand",
   "name": "Autohand Code",
-  "version": "0.2.1",
+  "version": "0.9.16",
   "profileId": "autohand",
   "dist": {
-    "kind": "npx",
-    "package": "@autohandai/autohand-acp@0.2.1"
+    "kind": "binary",
+    "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.16/autohand-linux-x64.tar.gz",
+    "sha256": "b6063f732806249322b88f72ddeb5631a29ba0da50b2e27237d9aab29b0b1b6c",
+    "cmd": "./autohand",
+    "args": [
+      "--acp"
+    ]
   },
   "storage": {
     "mode": "files",
@@ -25,8 +30,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/autohandai/code-cli",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "先在 Autohand CLI 配置模型提供商",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "检查提供商与模型是否匹配，再重试"
   }
 }

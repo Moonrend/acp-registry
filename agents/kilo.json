@@ -1,11 +1,11 @@
 {
   "id": "kilo",
   "name": "Kilo",
-  "version": "7.5.16",
+  "version": "7.11.3",
   "profileId": "kilo",
   "dist": {
     "kind": "npx",
-    "package": "@kilocode/cli@7.5.16",
+    "package": "@kilocode/cli@7.11.3",
     "args": [
       "acp"
     ]
@@ -28,8 +28,31 @@
   },
   "auth": {
     "modes": [
-      "self",
-      "api_key"
+      "self"
     ]
+  },
+  "homepage": "https://github.com/Kilo-Org/kilocode",
+  "ui": {
+    "primary": "self",
+    "flows": [
+      {
+        "mode": "self",
+        "action": "terminal",
+        "label": "终端配置",
+        "steps": [
+          "在 Kilo CLI 中连接账号或提供商",
+          "完成后关闭终端，重新连接"
+        ],
+        "fields": []
+      }
+    ],
+    "status": {
+      "off": "未启用",
+      "unknown": "账号待验证",
+      "missing": "待填写",
+      "ready": "已登录",
+      "failed": "需要处理"
+    },
+    "recovery": "确认 Kilo 的工作区和模型来源一致"
   }
 }
