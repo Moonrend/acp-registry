@@ -1,12 +1,12 @@
 {
   "id": "kimchi",
   "name": "Kimchi",
-  "version": "1.70.1",
+  "version": "1.72.0",
   "profileId": "kimchi",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.70.1/kimchi_linux_amd64.tar.gz",
-    "sha256": "672db0365dde6b1ebba0d3177dc488ead41544f1871b054e3f3bb14b962fc211",
+    "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.72.0/kimchi_linux_amd64.tar.gz",
+    "sha256": "b7be5e41f23a540dd1bdecd6a2264d62d35651d98f3a4d699377741776f6fc2f",
     "cmd": "./bin/kimchi",
     "args": [
       "--mode",

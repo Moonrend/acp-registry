@@ -5,9 +5,9 @@
     {
       "id": "amp-acp",
       "name": "Amp",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "profileId": "amp",
-      "image": "ghcr.io/moonrend/acp-registry/amp-acp:0.14.0",
+      "image": "ghcr.io/moonrend/acp-registry/amp-acp:0.15.0",
       "ui": {
         "primary": "api_key",
         "flows": [
@@ -502,9 +502,9 @@
     {
       "id": "codebuddy-code",
       "name": "Codebuddy Code",
-      "version": "2.192.0",
+      "version": "2.193.0",
       "profileId": "codebuddy",
-      "image": "ghcr.io/moonrend/acp-registry/codebuddy-code:2.192.0",
+      "image": "ghcr.io/moonrend/acp-registry/codebuddy-code:2.193.0",
       "ui": {
         "primary": "self",
         "flows": [
@@ -805,9 +805,9 @@
     {
       "id": "crow-cli",
       "name": "crow-cli",
-      "version": "0.1.56",
+      "version": "0.1.57",
       "profileId": "crow-cli",
-      "image": "ghcr.io/moonrend/acp-registry/crow-cli:0.1.56",
+      "image": "ghcr.io/moonrend/acp-registry/crow-cli:0.1.57",
       "ui": {
         "primary": "self",
         "flows": [
@@ -860,9 +860,9 @@
     {
       "id": "cursor",
       "name": "Cursor",
-      "version": "2026.12.23",
+      "version": "2026.12.29",
       "profileId": "cursor",
-      "image": "ghcr.io/moonrend/acp-registry/cursor:2026.12.23",
+      "image": "ghcr.io/moonrend/acp-registry/cursor:2026.12.29",
       "ui": {
         "primary": "self",
         "flows": [
@@ -1245,9 +1245,9 @@
     {
       "id": "factory-droid",
       "name": "Factory Droid",
-      "version": "1.42.0",
+      "version": "1.44.1",
       "profileId": "factory-droid",
-      "image": "ghcr.io/moonrend/acp-registry/factory-droid:1.42.0",
+      "image": "ghcr.io/moonrend/acp-registry/factory-droid:1.44.1",
       "ui": {
         "primary": "api_key",
         "flows": [
@@ -2031,9 +2031,9 @@
     {
       "id": "harn",
       "name": "Harn",
-      "version": "0.10.205",
+      "version": "0.10.207",
       "profileId": "harn",
-      "image": "ghcr.io/moonrend/acp-registry/harn:0.10.205",
+      "image": "ghcr.io/moonrend/acp-registry/harn:0.10.207",
       "ui": {
         "primary": "self",
         "flows": [
@@ -2306,9 +2306,9 @@
     {
       "id": "kimchi",
       "name": "Kimchi",
-      "version": "1.70.1",
+      "version": "1.72.0",
       "profileId": "kimchi",
-      "image": "ghcr.io/moonrend/acp-registry/kimchi:1.70.1",
+      "image": "ghcr.io/moonrend/acp-registry/kimchi:1.72.0",
       "ui": {
         "primary": "api_key",
         "flows": [
@@ -2376,9 +2376,9 @@
     {
       "id": "kimi-code-v2",
       "name": "Kimi Code",
-      "version": "2.11.1",
+      "version": "2.12.0",
       "profileId": "kimi-code-v2",
-      "image": "ghcr.io/moonrend/acp-registry/kimi-code-v2:2.11.1",
+      "image": "ghcr.io/moonrend/acp-registry/kimi-code-v2:2.12.0",
       "ui": {
         "primary": "self",
         "flows": [
@@ -2557,9 +2557,9 @@
     {
       "id": "minimax-code",
       "name": "MiniMax Code",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "profileId": "minimax-code",
-      "image": "ghcr.io/moonrend/acp-registry/minimax-code:0.9.3",
+      "image": "ghcr.io/moonrend/acp-registry/minimax-code:0.9.4",
       "ui": {
         "primary": "self",
         "flows": [
@@ -2791,9 +2791,9 @@
     {
       "id": "nova",
       "name": "Nova",
-      "version": "1.1.71",
+      "version": "1.1.73",
       "profileId": "nova",
-      "image": "ghcr.io/moonrend/acp-registry/nova:1.1.71",
+      "image": "ghcr.io/moonrend/acp-registry/nova:1.1.73",
       "ui": {
         "primary": "self",
         "flows": [
@@ -2846,9 +2846,9 @@
     {
       "id": "opencode",
       "name": "OpenCode",
-      "version": "2.6.7",
+      "version": "2.7.0",
       "profileId": "opencode",
-      "image": "ghcr.io/moonrend/acp-registry/opencode:2.6.7",
+      "image": "ghcr.io/moonrend/acp-registry/opencode:2.7.0",
       "ui": {
         "primary": "oauth",
         "flows": [
@@ -3122,9 +3122,9 @@
     {
       "id": "qoder",
       "name": "Qoder CLI",
-      "version": "1.2.7",
+      "version": "1.2.9",
       "profileId": "qoder",
-      "image": "ghcr.io/moonrend/acp-registry/qoder:1.2.7",
+      "image": "ghcr.io/moonrend/acp-registry/qoder:1.2.9",
       "ui": {
         "primary": "api_key",
         "flows": [
@@ -3193,9 +3193,9 @@
     {
       "id": "qwen-code",
       "name": "Qwen Code",
-      "version": "0.33.1",
+      "version": "0.36.1",
       "profileId": "qwen-code",
-      "image": "ghcr.io/moonrend/acp-registry/qwen-code:0.33.1",
+      "image": "ghcr.io/moonrend/acp-registry/qwen-code:0.36.1",
       "ui": {
         "primary": "api_key",
         "flows": [
@@ -3457,5 +3457,5 @@
       "homepage": "https://github.com/vinhnx/VTCode"
     }
   ],
-  "digest": "748e39832f610562"
+  "digest": "f647adfb455c432d"
 }

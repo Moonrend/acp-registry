@@ -1,13 +1,13 @@
 {
   "id": "amp-acp",
   "name": "Amp",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "profileId": "amp",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.14.0/amp-acp-linux-x86_64.tar.gz",
+    "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.15.0/amp-acp-linux-x86_64.tar.gz",
     "cmd": "./amp-acp",
-    "sha256": "79b822653f718efcba0a32cc9facf2711164b920366b4b42829a2d0dc0077353"
+    "sha256": "0b5bd5aea720316235e3482edce4f4bef4c574bd019db26b69767bc2664f7763"
   },
   "storage": {
     "mode": "files",

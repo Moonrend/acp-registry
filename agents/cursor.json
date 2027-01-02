@@ -1,16 +1,16 @@
 {
   "id": "cursor",
   "name": "Cursor",
-  "version": "2026.12.23",
+  "version": "2026.12.29",
   "profileId": "cursor",
   "dist": {
     "kind": "binary",
-    "archive": "https://downloads.cursor.com/lab/2026.12.23-045d656/linux/x64/agent-cli-package.tar.gz",
+    "archive": "https://downloads.cursor.com/lab/2026.12.29-c9d2c23/linux/x64/agent-cli-package.tar.gz",
     "cmd": "./dist-package/cursor-agent",
     "args": [
       "acp"
     ],
-    "sha256": "a3e30342107d18925ec8f0caaddfdaea187ea05b7d8498259c34e3bbb5635094"
+    "sha256": "64a6693919b85003f8af5da9485cd2e6ab1c1ded45f8ba72fa29eee65bebcf56"
   },
   "storage": {
     "mode": "files",

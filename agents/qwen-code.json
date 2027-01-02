@@ -1,11 +1,11 @@
 {
   "id": "qwen-code",
   "name": "Qwen Code",
-  "version": "0.33.1",
+  "version": "0.36.1",
   "profileId": "qwen-code",
   "dist": {
     "kind": "npx",
-    "package": "@qwen-code/qwen-code@0.33.1",
+    "package": "@qwen-code/qwen-code@0.36.1",
     "args": [
       "--acp"
     ]

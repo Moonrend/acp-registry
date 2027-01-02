@@ -1,12 +1,12 @@
 {
   "id": "crow-cli",
   "name": "crow-cli",
-  "version": "0.1.56",
+  "version": "0.1.57",
   "profileId": "crow-cli",
   "dist": {
     "kind": "binary",
-    "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.56/crow-cli-linux-x86_64.tar.gz",
-    "sha256": "587af210576b173bff35fe2d84b334ca2996bfbd085dbb7aedcf66d990dbfa48",
+    "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.57/crow-cli-linux-x86_64.tar.gz",
+    "sha256": "120ec04152c3eeaf8b0be48b359fa85c82480b8fe38da9fe52ac61ce908a95ba",
     "cmd": "./crow-cli",
     "args": [
       "acp"

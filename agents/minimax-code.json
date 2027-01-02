@@ -1,11 +1,11 @@
 {
   "id": "minimax-code",
   "name": "MiniMax Code",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "profileId": "minimax-code",
   "dist": {
     "kind": "npx",
-    "package": "@minimax-ai/code-acp@0.9.3",
+    "package": "@minimax-ai/code-acp@0.9.4",
     "args": [
       "acp"
     ]
